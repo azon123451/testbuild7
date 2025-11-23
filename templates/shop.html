@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>SMOKELAB - Premium Vape Shop</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script>
+        // Автоопределение системной темы + сохранение выбора пользователя
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        
+        if (savedTheme === 'light' || (!savedTheme && !prefersDark)) {
+            document.documentElement.classList.add('light-theme');
+        }
+        
+        function toggleTheme() {
+            document.documentElement.classList.toggle('light-theme');
+            const isLight = document.documentElement.classList.contains('light-theme');
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        }
+    </script>
+</head>
+<body>
+    <!-- Переключатель темы -->
+    <div class="theme-toggle" onclick="toggleTheme()" title="Сменить тему">
+        <span class="sun">☀️</span>
+        <span class="moon">🌙</span>
+    </div>
+
+    <div class="app">
+        <!-- Шапка -->
+        <header class="header">
+            <div class="header-title">
+                <h1>SMOKELAB</h1>
+                <p class="header-subtitle">Премиум вейпы · Доставка по РФ</p>
+            </div>
+            <div class="cart-icon" onclick="toggleCart()">
+                🛒 <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </header>
+
+        <!-- Фильтр по категориям -->
+        <div class="categories">
+            <button class="category-btn active" data-category="all">Все</button>
+            <button class="category-btn" data-category="disposable">Одноразки</button>
+            <button class="category-btn" data-category="pods">Под-системы</button>
+            <button class="category-btn" data-category="liquids">Жидкости</button>
+            <button class="category-btn" data-category="accessories">Аксессуары</button>
+        </div>
+
+        <!-- Каталог товаров -->
+        <div class="products" id="products">
+            <!-- Товары будут загружены через JS -->
+        </div>
+
+        <!-- Корзина (скрытая по умолчанию) -->
+        <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+        <div class="cart" id="cart">
+            <div class="cart-header">
+                <h2>Корзина</h2>
+                <button class="close-btn" onclick="toggleCart()">✕</button>
+            </div>
+            
+            <div class="cart-items" id="cartItems">
+                <!-- Товары в корзине -->
+            </div>
+            
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Итого:</span>
+                    <span id="cartTotal">0 ₽</span>
+                </div>
+                
+                <div class="order-form">
+                    <input type="tel" id="phone" placeholder="Телефон" required>
+                    <input type="text" id="address" placeholder="Адрес доставки" required>
+                    <textarea id="comment" placeholder="Комментарий (необязательно)"></textarea>
+                </div>
+                
+                <button class="checkout-btn" onclick="checkout()">Оформить заказ</button>
+                <button class="clear-cart-btn" onclick="clearCart()">Очистить корзину</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/shop.js"></script>
+</body>
+</html>
+
